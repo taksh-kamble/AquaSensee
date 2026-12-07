@@ -1,3 +1,4 @@
+
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { ERROR_CODES } = require('../config/constants');
@@ -17,6 +18,7 @@ const DURATION_MULTIPLIERS_MS = Object.freeze({
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
+
   if (!secret || !String(secret).trim()) {
     throw new AppError(
       500,
@@ -24,6 +26,7 @@ function getJwtSecret() {
       ERROR_CODES.CONFIG_ERROR
     );
   }
+
   return secret;
 }
 
@@ -32,25 +35,31 @@ function getJwtExpiresIn() {
 }
 
 function parseJwtExpiresInMs(expiresIn = getJwtExpiresIn()) {
-  if (typeof expiresIn === 'number' && Number.isFinite(expiresIn) && expiresIn > 0) {
+  if (
+    typeof expiresIn === 'number' &&
+    Number.isFinite(expiresIn) &&
+    expiresIn > 0
+  ) {
     return Math.floor(expiresIn * 1000);
   }
 
   const raw = String(expiresIn).trim();
+
   if (/^\d+(\.\d+)?$/.test(raw)) {
     const seconds = Number(raw);
+
     if (seconds > 0) {
       return Math.floor(seconds * 1000);
     }
   }
 
-  const match = raw.match(
-    /^(\d+(?:\.\d+)?)\s*(ms|s|m|h|d|w|y)$/i
-  );
+  const match = raw.match(/^(\d+(?:\.\d+)?)\s*(ms|s|m|h|d|w|y)$/i);
+
   if (match) {
     const value = Number(match[1]);
     const unit = match[2].toLowerCase();
     const multiplier = DURATION_MULTIPLIERS_MS[unit];
+
     if (Number.isFinite(value) && value > 0 && multiplier) {
       return Math.floor(value * multiplier);
     }
@@ -73,6 +82,7 @@ async function comparePassword(plainPassword, passwordHash) {
 
 function signAuthToken(user) {
   const expiresIn = getJwtExpiresIn();
+
   parseJwtExpiresInMs(expiresIn);
 
   return jwt.sign(
@@ -91,20 +101,22 @@ function verifyAuthToken(token) {
   return jwt.verify(token, getJwtSecret());
 }
 
+// Cookie settings for cross-site frontend/backend communication.
 function getAuthCookieOptions() {
   return {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: 'none',
     secure: process.env.COOKIE_SECURE === 'true',
     path: '/',
     maxAge: parseJwtExpiresInMs(),
   };
 }
 
+// Must match the original cookie attributes when clearing it.
 function getClearCookieOptions() {
   return {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: 'none',
     secure: process.env.COOKIE_SECURE === 'true',
     path: '/',
   };
