@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aquarium Monitoring — AquaSense</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'aqua-blue': '#159BC4',
+        'ocean-teal': '#16A995',
+        'aqua-soft': '#E0F4FF',
+        'teal-soft': '#E0F7F4',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'light-primary': '#006480',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E0F4FF',
+        'light-on-primary-container': '#003546',
+        'light-secondary': '#006B5D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F7F4',
+        'light-on-secondary-container': '#003730',
+        'light-background': '#F7FAFC',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F8',
+        'light-surface-container': '#E9EFF4',
+        'light-surface-container-high': '#E0E8EE',
+        'light-on-surface': '#181C1E',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-[260px] lg:shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6 p-5">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-2 py-1">
+          <div class="w-9 h-9 rounded-md bg-aqua-soft flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5C12 2.5 5.5 10.1 5.5 14.8C5.5 18.5 8.4 21.5 12 21.5C15.6 21.5 18.5 18.5 18.5 14.8C18.5 10.1 12 2.5 12 2.5Z" stroke="#159BC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M8.5 15.2C9.5 16.4 10.9 16.8 12.2 16.2C13.5 15.6 14.8 15.8 15.6 16.8" stroke="#16A995" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tracking-tight">AquaSense</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">Smart Aquarium</span>
+          </div>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../aquarium-monitoring/AquariumMonitoring.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-aqua-soft text-light-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] text-aqua-blue" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg font-semibold">Aquarium Monitoring</span>
+          </a>
+          <a href="../feeding-management/FeedingManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Feeding Management</span>
+          </a>
+          <a href="../water-management/WaterManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Water Management</span>
+          </a>
+          <a href="../ai-disease-detection/AiDiseaseDetection.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">biotech</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Disease Detection</span>
+          </a>
+          <a href="../activity-history/ActivityHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Activity History</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between px-3 py-2 rounded bg-light-surface-container-low">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Aquarium 01</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Connected</span>
+        </div>
+        <div class="flex items-center gap-3 px-2 py-1">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTCxm7TG4C88IvoS9t2caDlLvT0gGzfVpqIRXMBr6m_b_FyiW9qS6-8M27_LPqSJw8B8vRhlL37F8lGg-tT26BQExgNwDtMtqmVBHDx8OWk2Fli8DWpmNRJDesAPfWyDKB1kp2sUPxo4JXR6C5WGJGysuG_FEQuPYUu1YCZu-QQF1ukJcCrC3V4Ut6R4GExLkyvW3JW7MLfaLjq-Lsfcyph6UYA_KFFGYHaT9xRjjdRQ680tMqEQ" alt="Taksh Patel" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Taksh Patel</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">taksh@aquasense.io</p>
+          </div>
+        </div>
+        <a href="../login/Login.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-error-container/50 hover:text-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Log out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer -->
+    <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="m-0 h-full max-h-[1024px] w-72 bg-light-surface-container-lowest border-r border-light-outline-variant shadow-xl p-0 backdrop:bg-light-on-surface/40" data-stitch-vh="max-h-[1024px]===max-h-screen">
+      <header class="flex items-center justify-between px-5 py-4 border-b border-light-outline-variant">
+        <span id="mobile-nav-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AquaSense</span>
+        <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).close()" aria-label="Close navigation" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-outline hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav class="p-4 flex flex-col gap-1">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">dashboard</span><span class="font-label text-label-lg">Dashboard</span></a>
+        <a href="../aquarium-monitoring/AquariumMonitoring.html" class="flex items-center gap-3 px-3 py-2.5 rounded bg-aqua-soft text-light-on-primary-container font-semibold"><span class="material-symbols-outlined text-[20px] text-aqua-blue">monitoring</span><span class="font-label text-label-lg">Aquarium Monitoring</span></a>
+        <a href="../feeding-management/FeedingManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">restaurant</span><span class="font-label text-label-lg">Feeding Management</span></a>
+        <a href="../water-management/WaterManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">water_drop</span><span class="font-label text-label-lg">Water Management</span></a>
+        <a href="../ai-disease-detection/AiDiseaseDetection.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">biotech</span><span class="font-label text-label-lg">AI Disease Detection</span></a>
+        <a href="../activity-history/ActivityHistory.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">history</span><span class="font-label text-label-lg">Activity History</span></a>
+        <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label text-label-lg">Settings</span></a>
+      </nav>
+    </dialog>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).showModal()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-light-outline">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AquaSense</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">chevron_right</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Aquarium Monitoring</span>
+          </nav>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface sm:hidden">Aquarium Monitoring</h1>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <select aria-label="Select aquarium" class="pl-3 pr-8 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-label-md font-label text-light-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus:border-aqua-blue">
+            <option>Aquarium 01 — Reef Tank</option>
+            <option>Aquarium 02 — Planted Nano</option>
+          </select>
+          <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Online</span>
+          </span>
+          <button type="button" aria-label="3 unread notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <a href="../settings/Settings.html" class="flex items-center gap-2 pl-1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTCxm7TG4C88IvoS9t2caDlLvT0gGzfVpqIRXMBr6m_b_FyiW9qS6-8M27_LPqSJw8B8vRhlL37F8lGg-tT26BQExgNwDtMtqmVBHDx8OWk2Fli8DWpmNRJDesAPfWyDKB1kp2sUPxo4JXR6C5WGJGysuG_FEQuPYUu1YCZu-QQF1ukJcCrC3V4Ut6R4GExLkyvW3JW7MLfaLjq-Lsfcyph6UYA_KFFGYHaT9xRjjdRQ680tMqEQ" alt="Taksh Patel" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Aquarium Monitoring</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Monitor your aquarium&#39;s environmental conditions.</p>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant self-start sm:self-auto">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">ESP32 Telemetry · Connected</span>
+          </span>
+        </section>
+
+        <!-- 3 Sensor Cards -->
+        <section aria-label="Live sensor readings" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <!-- Water Temperature Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">Water Temperature</h3>
+                <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums mt-1">27.4°C</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-aqua-soft text-aqua-blue">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">thermostat</span>
+              </span>
+            </header>
+            <svg viewBox="0 0 220 44" class="w-full h-11" role="img" aria-label="Temperature mini trend">
+              <path d="M4,28 L40,26 L76,30 L112,24 L148,20 L184,18 L216,19" fill="none" stroke="#159BC4" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <footer class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Normal</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Updated 1m ago</span>
+            </footer>
+          </article>
+
+          <!-- Water Level Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">Water Level</h3>
+                <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums mt-1">85%</p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-teal-soft text-ocean-teal">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">water_drop</span>
+              </span>
+            </header>
+            <svg viewBox="0 0 220 44" class="w-full h-11" role="img" aria-label="Water level mini trend">
+              <path d="M4,18 L40,19 L76,20 L112,18 L148,22 L184,21 L216,20" fill="none" stroke="#16A995" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <footer class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Optimal</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Updated 1m ago</span>
+            </footer>
+          </article>
+
+          <!-- Turbidity Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">Turbidity</h3>
+                <p data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums mt-1">320 <span class="text-title-md text-light-on-surface-variant font-normal">NTU</span></p>
+              </div>
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-aqua-soft text-aqua-blue">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">opacity</span>
+              </span>
+            </header>
+            <svg viewBox="0 0 220 44" class="w-full h-11" role="img" aria-label="Turbidity mini trend">
+              <path d="M4,24 L40,22 L76,25 L112,21 L148,23 L184,20 L216,22" fill="none" stroke="#159BC4" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <footer class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">Normal</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Updated 2m ago</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Detailed Analytics Section with Time Filters -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-6">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Detailed Environmental Analytics</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Historical telemetry across temperature, water level, and turbidity probes</p>
+            </div>
+            <div role="tablist" aria-label="Time range filter" class="inline-flex flex-wrap items-center gap-1 p-1 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-sm text-label-md font-label text-light-on-surface-variant hover:text-light-on-surface">Last 1 hour</button>
+              <button type="button" role="tab" aria-selected="true" class="px-3 py-1.5 rounded-sm text-label-md font-label bg-light-surface-container-lowest text-light-primary shadow-sm">Last 24 hours</button>
+              <button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-sm text-label-md font-label text-light-on-surface-variant hover:text-light-on-surface">Last 7 days</button>
+              <button type="button" role="tab" aria-selected="false" class="px-3 py-1.5 rounded-sm text-label-md font-label text-light-on-surface-variant hover:text-light-on-surface">Last 30 days</button>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Temp History -->
+            <div class="flex flex-col gap-2 p-4 rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Temperature (°C)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">Avg 27.2°C</span>
+              </div>
+              <svg viewBox="0 0 320 150" class="w-full h-36" role="img" aria-label="Temperature analytics chart">
+                <line x1="30" y1="25" x2="305" y2="25" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="75" x2="305" y2="75" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="125" x2="305" y2="125" stroke="#E2E8F0"></line>
+                <text x="4" y="29" fill="#64748B" font-size="10">28°</text>
+                <text x="4" y="79" fill="#64748B" font-size="10">27°</text>
+                <text x="4" y="129" fill="#64748B" font-size="10">26°</text>
+                <path d="M35,70 L85,78 L135,74 L185,62 L235,58 L285,60 L305,58" fill="none" stroke="#159BC4" stroke-width="2.2" stroke-linecap="round"></path>
+                <text x="35" y="142" fill="#64748B" font-size="10">00:00</text>
+                <text x="155" y="142" fill="#64748B" font-size="10">12:00</text>
+                <text x="280" y="142" fill="#64748B" font-size="10">Now</text>
+              </svg>
+            </div>
+
+            <!-- Water Level History -->
+            <div class="flex flex-col gap-2 p-4 rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Water Level (%)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">Avg 85.4%</span>
+              </div>
+              <svg viewBox="0 0 320 150" class="w-full h-36" role="img" aria-label="Water level analytics chart">
+                <line x1="30" y1="25" x2="305" y2="25" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="75" x2="305" y2="75" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="125" x2="305" y2="125" stroke="#E2E8F0"></line>
+                <text x="2" y="29" fill="#64748B" font-size="10">100%</text>
+                <text x="6" y="79" fill="#64748B" font-size="10">85%</text>
+                <text x="6" y="129" fill="#64748B" font-size="10">70%</text>
+                <path d="M35,72 L85,74 L135,75 L185,73 L235,76 L285,75 L305,75" fill="none" stroke="#16A995" stroke-width="2.2" stroke-linecap="round"></path>
+                <text x="35" y="142" fill="#64748B" font-size="10">00:00</text>
+                <text x="155" y="142" fill="#64748B" font-size="10">12:00</text>
+                <text x="280" y="142" fill="#64748B" font-size="10">Now</text>
+              </svg>
+            </div>
+
+            <!-- Turbidity History -->
+            <div class="flex flex-col gap-2 p-4 rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Turbidity (NTU)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">Avg 318 NTU</span>
+              </div>
+              <svg viewBox="0 0 320 150" class="w-full h-36" role="img" aria-label="Turbidity analytics chart">
+                <line x1="30" y1="25" x2="305" y2="25" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="75" x2="305" y2="75" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <line x1="30" y1="125" x2="305" y2="125" stroke="#E2E8F0"></line>
+                <text x="4" y="29" fill="#64748B" font-size="10">400</text>
+                <text x="4" y="79" fill="#64748B" font-size="10">320</text>
+                <text x="4" y="129" fill="#64748B" font-size="10">240</text>
+                <path d="M35,78 L85,72 L135,76 L185,74 L235,70 L285,74 L305,75" fill="none" stroke="#006480" stroke-width="2.2" stroke-linecap="round"></path>
+                <text x="35" y="142" fill="#64748B" font-size="10">00:00</text>
+                <text x="155" y="142" fill="#64748B" font-size="10">12:00</text>
+                <text x="280" y="142" fill="#64748B" font-size="10">Now</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sensor Health Section -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Sensor Health &amp; Hardware Diagnostics</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Real-time probe connectivity on ESP32 Controller (AQUA-01-ESP32)</p>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex items-center justify-between p-4 rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-success">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                </span>
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">DS18B20</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Waterproof Temp Probe</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-success-container text-on-success-container">Connected</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-success">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                </span>
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">HC-SR04</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ultrasonic Level Sensor</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-success-container text-on-success-container">Connected</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-md bg-light-surface border border-light-outline-variant">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-success-container text-success">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                </span>
+                <div>
+                  <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Turbidity Sensor</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Optical Clarity Probe</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-1 rounded-full bg-success-container text-on-success-container">Connected</span>
+            </div>
+          </div>
+
+          <!-- Informative Warning State for Disconnected / Malfunctioning Sensors -->
+          <div role="note" class="flex items-start gap-3 p-4 rounded-md bg-warning-container/50 border border-warning-container">
+            <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-0.5">
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container">Sensor Disconnect &amp; Fault Handling</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">If any probe loses signal or reports out-of-range readings, automated water changes pause immediately and an alert is dispatched. Verify GPIO wiring or recalibrate in Settings.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
